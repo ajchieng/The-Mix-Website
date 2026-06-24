@@ -62,7 +62,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="antialiased">
+      {/* suppressHydrationWarning: browser extensions (e.g. Grammarly) inject
+          data-* attributes onto <body> before hydration, which React would
+          otherwise flag as a mismatch. */}
+      <body className="antialiased" suppressHydrationWarning>
         <script
           // Set the saved theme before first paint so the page never flashes
           // the wrong palette. Defaults to "mono" (the minimal look).
