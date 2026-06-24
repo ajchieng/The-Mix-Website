@@ -6,12 +6,14 @@ type FormState = {
   school: string;
   email: string;
   message: string;
+  website: string;
 };
 
 const initialFormState: FormState = {
   school: "",
   email: "",
   message: "",
+  website: "",
 };
 
 export function MailingListForm() {
@@ -97,6 +99,20 @@ export function MailingListForm() {
         />
       </label>
 
+      <label className="mix-honeypot" aria-hidden="true">
+        <span>Website</span>
+        <input
+          type="text"
+          name="website"
+          value={formState.website}
+          onChange={(event) =>
+            setFormState((previous) => ({ ...previous, website: event.target.value }))
+          }
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </label>
+
       <div className="flex items-center gap-3">
         <button className="mix-button-primary" type="submit" disabled={status === "submitting"}>
           {status === "submitting" ? "Submitting..." : "Join Mailing List"}
@@ -104,7 +120,11 @@ export function MailingListForm() {
       </div>
 
       {feedback ? (
-        <p className={`mix-form-feedback ${status === "error" ? "mix-form-feedback-error" : ""}`}>
+        <p
+          className={`mix-form-feedback ${status === "error" ? "mix-form-feedback-error" : ""}`}
+          role={status === "error" ? "alert" : "status"}
+          aria-live={status === "error" ? "assertive" : "polite"}
+        >
           {feedback}
         </p>
       ) : null}

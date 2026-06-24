@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { MouseEvent, useEffect, useRef, useState } from "react";
 
 type GalleryImage = {
   alt: string;
@@ -21,6 +21,14 @@ type EventsGalleryClientProps = {
 
 export function EventsGalleryClient({ sections }: EventsGalleryClientProps) {
   const [activeImage, setActiveImage] = useState<GalleryImage | null>(null);
+  const lightboxRef = useRef<HTMLDivElement | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const openerRef = useRef<HTMLButtonElement | null>(null);
+
+  function openImage(image: GalleryImage, event: MouseEvent<HTMLButtonElement>) {
+    openerRef.current = event.currentTarget;
+    setActiveImage(image);
+  }
 
   useEffect(() => {
     if (!activeImage) {
@@ -32,15 +40,45 @@ export function EventsGalleryClient({ sections }: EventsGalleryClientProps) {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setActiveImage(null);
+        return;
+      }
+
+      if (event.key !== "Tab") {
+        return;
+      }
+
+      const focusableElements = lightboxRef.current?.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      );
+      const focusable = Array.from(focusableElements ?? []).filter(
+        (element) => element.offsetParent !== null,
+      );
+
+      if (focusable.length === 0) {
+        event.preventDefault();
+        return;
+      }
+
+      const firstElement = focusable[0];
+      const lastElement = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === firstElement) {
+        event.preventDefault();
+        lastElement.focus();
+      } else if (!event.shiftKey && document.activeElement === lastElement) {
+        event.preventDefault();
+        firstElement.focus();
       }
     };
 
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKeyDown);
+    window.requestAnimationFrame(() => closeButtonRef.current?.focus());
 
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKeyDown);
+      openerRef.current?.focus();
     };
   }, [activeImage]);
 
@@ -56,7 +94,7 @@ export function EventsGalleryClient({ sections }: EventsGalleryClientProps) {
                   <button
                     type="button"
                     className="mix-gallery-button"
-                    onClick={() => setActiveImage(image)}
+                    onClick={(event) => openImage(image, event)}
                     aria-label={`View ${image.alt}`}
                   >
                     <div className="mix-gallery-frame">
@@ -78,13 +116,15 @@ export function EventsGalleryClient({ sections }: EventsGalleryClientProps) {
 
       {activeImage ? (
         <div
+          ref={lightboxRef}
           className="mix-gallery-lightbox"
           role="dialog"
           aria-modal="true"
-          aria-label={activeImage.alt}
+          aria-labelledby="mix-gallery-lightbox-caption"
           onClick={() => setActiveImage(null)}
         >
           <button
+            ref={closeButtonRef}
             type="button"
             className="mix-gallery-lightbox-close"
             onClick={() => setActiveImage(null)}
@@ -103,7 +143,9 @@ export function EventsGalleryClient({ sections }: EventsGalleryClientProps) {
                 priority
               />
             </div>
-            <p className="mix-gallery-lightbox-caption">{activeImage.alt}</p>
+            <p id="mix-gallery-lightbox-caption" className="mix-gallery-lightbox-caption">
+              {activeImage.alt}
+            </p>
           </div>
         </div>
       ) : null}

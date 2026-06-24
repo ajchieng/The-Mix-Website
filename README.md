@@ -28,7 +28,8 @@ The mailing list form posts to `src/app/api/mailing-list/route.ts`, which writes
 3. Copy `.env.example` to `.env.local`.
 4. Set `SUPABASE_URL` to your project URL.
 5. Set `SUPABASE_SERVICE_ROLE_KEY` to your project service role key. Do not expose this key in client-side code or prefix it with `NEXT_PUBLIC_`.
-6. Restart `npm run dev`.
+6. Set `NEXT_PUBLIC_SITE_URL` to the deployed site URL for metadata, sitemap, and robots output.
+7. Restart `npm run dev`.
 
 ## Project structure
 
@@ -44,7 +45,6 @@ src/
   components/
     Footer.tsx
     NavBar.tsx
-    SectionCard.tsx
   lib/
     site.ts
 ```

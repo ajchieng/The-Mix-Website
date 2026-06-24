@@ -47,6 +47,21 @@ export function NavBar() {
     return () => desktopMedia.removeEventListener("change", onMediaChange);
   }, []);
 
+  useEffect(() => {
+    if (!isMobileOpen) {
+      return;
+    }
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsMobileOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isMobileOpen]);
+
   return (
     <header className="mix-nav sticky top-0 z-50">
       <div className="mix-nav-rule" aria-hidden="true" />
@@ -146,7 +161,12 @@ export function NavBar() {
         </div>
       </div>
 
-      <div id="mix-mobile-nav" className={`mix-nav-mobile-panel ${isMobileOpen ? "is-open" : ""}`}>
+      <div
+        id="mix-mobile-nav"
+        className={`mix-nav-mobile-panel ${isMobileOpen ? "is-open" : ""}`}
+        aria-hidden={!isMobileOpen}
+        inert={!isMobileOpen}
+      >
         <nav className="mix-nav-mobile-links" aria-label="Mobile Primary">
           <div className="mix-nav-mobile-group">
             <Link

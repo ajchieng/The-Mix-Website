@@ -20,6 +20,8 @@
   --mix-accent: #a78bfa;
   --mix-accent-strong: #8b5cf6;
   --mix-accent-soft: rgba(139, 92, 246, 0.12);
+  --mix-action-bg: #6d28d9;
+  --mix-action-bg-hover: #7c3aed;
   --mix-primary-ink: #f5f3ff;
 }
 
@@ -48,6 +50,11 @@ main {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+:where(a, button, input, textarea):focus-visible {
+  outline: 2px solid #c4b5fd;
+  outline-offset: 4px;
 }
 
 .mix-site-shell {
@@ -158,7 +165,8 @@ a {
   gap: 0.5rem;
   border: 1px solid transparent;
   border-radius: 0;
-  background: var(--mix-accent-strong);
+  background: var(--mix-action-bg);
+  min-height: 2.75rem;
   padding: 0.78rem 1.75rem;
   font-family: var(--mix-font-body);
   font-size: 0.8rem;
@@ -173,7 +181,7 @@ a {
 
 .mix-button-primary:hover {
   gap: 0.75rem;
-  background: rgba(139, 92, 246, 0.8);
+  background: var(--mix-action-bg-hover);
 }
 
 .mix-button-arrow::after {
@@ -191,6 +199,7 @@ a {
   border: 1px solid rgba(240, 235, 225, 0.18);
   border-radius: 0;
   background: transparent;
+  min-height: 2.75rem;
   padding: 0.78rem 1.75rem;
   font-family: var(--mix-font-body);
   font-size: 0.8rem;
@@ -272,7 +281,8 @@ a {
   display: none;
   align-items: center;
   gap: 0.4rem;
-  background: var(--mix-accent-strong);
+  background: var(--mix-action-bg);
+  min-height: 2.75rem;
   padding: 0.6rem 1.45rem;
   font-family: var(--mix-font-mono);
   font-size: 0.72rem;
@@ -289,13 +299,14 @@ a {
 }
 
 .mix-nav-cta:hover {
-  background: rgba(139, 92, 246, 0.8);
+  background: var(--mix-action-bg-hover);
 }
 
 .mix-nav-link {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
+  min-height: 2.75rem;
   border: none;
   padding: 0;
   font-family: var(--mix-font-mono);
@@ -319,8 +330,8 @@ a {
   justify-content: center;
   border: none;
   border-radius: 0;
-  width: 1.85rem;
-  height: 1.85rem;
+  width: 2.75rem;
+  height: 2.75rem;
   color: var(--mix-muted);
   opacity: 0.75;
   transition: opacity 140ms ease;
@@ -345,8 +356,8 @@ a {
   position: relative;
   z-index: 3;
   display: inline-flex;
-  width: 2.25rem;
-  height: 2.15rem;
+  width: 2.75rem;
+  height: 2.75rem;
   padding: 0;
   border: 1px solid rgba(167, 139, 250, 0.26);
   border-radius: 0.34rem;
@@ -410,15 +421,18 @@ a {
 }
 
 .mix-nav-mobile-panel.is-open {
-  max-height: calc(100svh - var(--mix-nav-height));
+  max-height: calc(100svh - var(--mix-nav-height) - 2px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   opacity: 1;
   pointer-events: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .mix-nav-mobile-links {
   display: grid;
   gap: 0.78rem;
-  padding: 0.88rem 0.92rem 1.08rem;
+  padding: 0.88rem 0.92rem calc(1.08rem + env(safe-area-inset-bottom));
 }
 
 .mix-nav-mobile-group {
@@ -443,6 +457,8 @@ a {
 
 .mix-nav-mobile-link {
   display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   border: 1px solid transparent;
   border-radius: 0.3rem;
   padding: 0.44rem 0.54rem;
@@ -561,6 +577,7 @@ a {
 
 .mix-nav-menu-link {
   display: block;
+  min-height: 2.75rem;
   border: 1px solid transparent;
   border-radius: 0;
   padding: 0.55rem 0.75rem;
@@ -611,94 +628,6 @@ a {
   }
 }
 
-.mix-intro-stage {
-  position: relative;
-  min-height: calc(100svh - var(--mix-nav-height));
-  overflow: hidden;
-  isolation: isolate;
-  background: #05060d;
-}
-
-.mix-intro-stage::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background-image: url("/homepageimages/offtherecordi1.jpg");
-  background-size: cover;
-  background-position: center 38%;
-  background-repeat: no-repeat;
-  transform: scale(1.08);
-  filter: saturate(0.72) brightness(0.24) contrast(1.04);
-}
-
-.mix-intro-stage::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background:
-    radial-gradient(circle at 78% 20%, rgba(167, 139, 250, 0.22), transparent 38%),
-    radial-gradient(circle at 20% 82%, rgba(167, 139, 250, 0.16), transparent 44%),
-    linear-gradient(180deg, rgba(2, 3, 9, 0.56) 0%, rgba(2, 3, 9, 0.78) 52%, rgba(5, 7, 14, 0.98) 100%);
-  pointer-events: none;
-}
-
-.mix-intro-panel {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  min-height: inherit;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-}
-
-.mix-intro-line {
-  position: relative;
-  max-width: min(15ch, 100%);
-  margin: 0;
-  font-family: var(--mix-font-display);
-  font-size: clamp(1.7rem, 4.8vw, 4.2rem);
-  font-weight: 500;
-  line-height: 1.06;
-  letter-spacing: 0.01em;
-  text-transform: lowercase;
-  color: var(--mix-ink);
-  text-shadow: 0 10px 28px rgba(2, 4, 10, 0.82);
-}
-
-.mix-intro-line-display {
-  white-space: pre-wrap;
-}
-
-.mix-intro-cursor {
-  display: inline-block;
-  width: 0.62ch;
-  height: 1.02em;
-  margin-left: 0.08ch;
-  vertical-align: -0.1em;
-  background: #ffffff;
-  box-shadow: 0 0 18px rgba(255, 255, 255, 0.46);
-  animation: mix-intro-cursor-blink 960ms steps(1, end) infinite;
-}
-
-.mix-intro-cursor.is-complete {
-  animation-duration: 1.2s;
-}
-
-@keyframes mix-intro-cursor-blink {
-  0%,
-  44% {
-    opacity: 1;
-  }
-
-  45%,
-  100% {
-    opacity: 0;
-  }
-}
-
 .mix-hero-stage {
   position: relative;
   min-height: clamp(46rem, calc(112svh - var(--mix-nav-height)), 66rem);
@@ -707,15 +636,10 @@ a {
   background: #05060d;
 }
 
-.mix-hero-stage::before {
-  content: "";
-  position: absolute;
-  inset: 0;
+.mix-hero-bg-image {
   z-index: 0;
-  background-image: url("/homepageimages/offtherecordi1.jpg");
-  background-size: cover;
-  background-position: center 42%;
-  background-repeat: no-repeat;
+  object-fit: cover;
+  object-position: center 42%;
   transform: scale(1.06);
   filter: saturate(0.78) brightness(0.47) contrast(1.06);
 }
@@ -1379,7 +1303,7 @@ a {
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--mix-primary-ink);
-  background: var(--mix-accent-strong);
+  background: var(--mix-action-bg);
 }
 
 .mix-list-number {
@@ -1525,6 +1449,14 @@ a {
   gap: 0.35rem;
 }
 
+.mix-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 .mix-form-label {
   font-family: var(--mix-font-condensed);
   font-size: 0.74rem;
@@ -1633,6 +1565,8 @@ a {
   align-items: center;
   gap: 0.35rem;
   width: fit-content;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
   font-family: var(--mix-font-body);
   font-size: 0.78rem;
   color: var(--mix-muted);
@@ -1662,7 +1596,7 @@ a {
   font-size: 0.52rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(136, 120, 184, 0.6);
+  color: var(--mix-muted);
 }
 
 @media (min-width: 640px) {
@@ -1737,7 +1671,7 @@ html.js .scroll-reveal.is-visible {
 
 @media (max-width: 640px) {
   .mix-nav-mobile-links {
-    padding: 0.78rem 0.74rem 0.96rem;
+    padding: 0.78rem 0.74rem calc(0.96rem + env(safe-area-inset-bottom));
   }
 
   .mix-nav-mobile-link {
@@ -1771,11 +1705,6 @@ html.js .scroll-reveal.is-visible {
 
   .mix-focus-stage {
     min-height: auto;
-  }
-
-  .mix-intro-line {
-    max-width: min(12ch, 100%);
-    font-size: clamp(1.5rem, 10vw, 2.5rem);
   }
 
 }
@@ -1908,11 +1837,6 @@ html.js .scroll-reveal.is-visible {
     transform: none;
     filter: none;
     transition: none;
-  }
-
-  .mix-intro-cursor {
-    animation: none;
-    opacity: 1;
   }
 
   .mix-pillar-card,
@@ -2106,6 +2030,7 @@ html.js .scroll-reveal.is-visible {
   align-items: center;
   gap: 0.5rem;
   flex-shrink: 0;
+  min-height: 2.75rem;
   font-family: var(--mix-font-mono);
   font-size: 0.5rem;
   letter-spacing: 0.22em;
@@ -2132,14 +2057,10 @@ html.js .scroll-reveal.is-visible {
   background: #05060d;
 }
 
-.mix-join-stage::before {
-  content: "";
-  position: absolute;
-  inset: 0;
+.mix-join-bg-image {
   z-index: 0;
-  background-image: url("/galleryimages/one%20fan%20to%20millions/DSC_5805.jpg");
-  background-size: cover;
-  background-position: center;
+  object-fit: cover;
+  object-position: center;
   filter: brightness(0.2) saturate(0.45);
 }
 
@@ -2147,7 +2068,7 @@ html.js .scroll-reveal.is-visible {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: 1;
   background:
     radial-gradient(circle at 50% 45%, rgba(139, 92, 246, 0.12), transparent 60%),
     linear-gradient(
@@ -2160,7 +2081,7 @@ html.js .scroll-reveal.is-visible {
 
 .mix-join-inner {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 
 .mix-join-rule {

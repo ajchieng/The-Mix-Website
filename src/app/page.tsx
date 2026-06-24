@@ -75,6 +75,14 @@ export default function HomePage() {
     <>
       {/* ── HERO ───────────────────────────────────────────── */}
       <section className="mix-hero-stage">
+        <Image
+          src="/homepageimages/offtherecordi1.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="mix-hero-bg-image"
+        />
         <div className="mix-hero-overlay px-4 sm:px-6 lg:px-8">
           <div className="mix-hero-shell mx-auto flex min-h-full w-full max-w-7xl flex-col justify-end py-5 sm:py-8 lg:py-10">
             <ScrollReveal className="mix-hero-main" variant="up">
@@ -223,6 +231,13 @@ export default function HomePage() {
 
       {/* ── JOIN CTA ───────────────────────────────────────── */}
       <section id="join" className="mix-join-stage px-4 sm:px-6 lg:px-8">
+        <Image
+          src="/galleryimages/one%20fan%20to%20millions/DSC_5805.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="mix-join-bg-image"
+        />
         <div className="mix-join-inner mx-auto w-full max-w-xl text-center">
           <ScrollReveal variant="up">
             <span className="mix-join-rule" aria-hidden="true" />
