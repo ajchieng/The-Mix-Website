@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
+import { ThemeToggle } from "@/components/ThemeToggle";
+
 const eventsMenu = [
   { label: "Gallery", href: "/events/gallery" },
   { label: "Calendar", href: "/events/calendar" },
@@ -127,6 +129,7 @@ export function NavBar() {
         </nav>
 
         <div className="mix-nav-actions">
+          <ThemeToggle />
           <a
             href="https://www.instagram.com/themixnetwork_/reels/"
             target="_blank"

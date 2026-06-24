@@ -61,8 +61,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className="antialiased">
+        <script
+          // Set the saved theme before first paint so the page never flashes
+          // the wrong palette. Defaults to "mono" (the minimal look).
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem("mix-theme");document.documentElement.setAttribute("data-theme",t==="glow"?"glow":"mono");}catch(e){document.documentElement.setAttribute("data-theme","mono");}})();`,
+          }}
+        />
         <div className="mix-site-shell">
           <NavBar />
           <main>{children}</main>
