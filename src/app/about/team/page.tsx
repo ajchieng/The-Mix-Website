@@ -1,7 +1,5 @@
 import Image from "next/image";
 
-import { HomeIntroTyping } from "@/components/HomeIntroTyping";
-
 const teamMembers = [
   {
     name: "Alexander Chieng",
@@ -15,8 +13,6 @@ const teamMembers = [
 export default function AboutTeamPage() {
   return (
     <>
-      <HomeIntroTyping copy="meet the team" ariaLabel="Team page introduction" />
-
       <section className="mix-team-stage px-4 pb-12 pt-10 sm:px-6 lg:px-8 lg:pb-16 lg:pt-14">
         <div className="mx-auto w-full max-w-6xl">
           <div className="mix-team-intro reveal">

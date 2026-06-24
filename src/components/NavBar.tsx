@@ -49,14 +49,20 @@ export function NavBar() {
 
   return (
     <header className="mix-nav sticky top-0 z-50">
-      <div className="mix-nav-inner mx-auto w-full max-w-[90rem] px-4 sm:px-7 lg:px-10">
-        <div className="mix-nav-balance" aria-hidden="true" />
+      <div className="mix-nav-rule" aria-hidden="true" />
+      <div className="mix-nav-inner mx-auto w-full max-w-7xl px-4 sm:px-7 lg:px-8">
+        <Link href="/" className="mix-nav-brand" aria-label="The Mix — go to the homepage">
+          <Image
+            src="/homepageimages/mix_logo_white.svg"
+            alt="The Mix"
+            width={52}
+            height={52}
+            className="mix-nav-brand-logo"
+            priority
+          />
+        </Link>
 
-        <nav className="mix-nav-links mix-nav-links-left" aria-label="Primary left">
-          <Link href="/" className="mix-nav-link">
-            Home
-          </Link>
-
+        <nav className="mix-nav-links" aria-label="Primary">
           <div className="mix-nav-dropdown">
             <button type="button" className="mix-nav-link mix-nav-link-trigger" aria-haspopup="menu">
               The Hub
@@ -82,19 +88,7 @@ export function NavBar() {
               ))}
             </div>
           </div>
-        </nav>
 
-        <Link href="/" className="mix-nav-logo-link" aria-label="Go to the homepage">
-          <Image
-            src="/homepageimages/mix_logo_white.svg"
-            alt="The Mix"
-            width={56}
-            height={56}
-            className="mix-nav-logo-image"
-          />
-        </Link>
-
-        <nav className="mix-nav-links mix-nav-links-right" aria-label="Primary right">
           <div className="mix-nav-dropdown">
             <button type="button" className="mix-nav-link mix-nav-link-trigger" aria-haspopup="menu">
               The Team
@@ -117,7 +111,7 @@ export function NavBar() {
           </Link>
         </nav>
 
-        <div className="mix-nav-utilities">
+        <div className="mix-nav-actions">
           <a
             href="https://www.instagram.com/themixnetwork_/reels/"
             target="_blank"
@@ -129,11 +123,14 @@ export function NavBar() {
               src="/homepageimages/instagram-logo.svg"
               alt=""
               aria-hidden="true"
-              width={18}
-              height={18}
+              width={16}
+              height={16}
               className="mix-nav-social-icon"
             />
           </a>
+          <Link href="/students/apply" className="mix-nav-cta">
+            Apply Now
+          </Link>
           <button
             type="button"
             className={`mix-nav-mobile-toggle ${isMobileOpen ? "is-open" : ""}`}

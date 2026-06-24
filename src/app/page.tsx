@@ -1,17 +1,66 @@
 import Link from "next/link";
 import Image from "next/image";
 
-import { HomeIntroTyping } from "@/components/HomeIntroTyping";
+import { HomeTypewriter } from "@/components/HomeTypewriter";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { pillars, upcomingMoments } from "@/lib/site";
 
 const quickStats = [
-  { label: "Members", value: "120+" },
-  { label: "Events", value: "18 / year" },
-  { label: "Guest speakers", value: "35+" },
+  { label: "Active Members", value: "120+" },
+  { label: "Events / Year", value: "18" },
+  { label: "Guest Speakers", value: "35+" },
+  { label: "Universities", value: "5" },
 ];
 
 const pillarRevealVariants = ["left", "up", "right"] as const;
+
+const pillarIcons: Record<string, React.ReactNode> = {
+  "Artist Networking": (
+    <svg viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="64" cy="28" r="12" stroke="currentColor" strokeWidth="6" />
+      <circle cx="28" cy="84" r="12" stroke="currentColor" strokeWidth="6" />
+      <circle cx="100" cy="84" r="12" stroke="currentColor" strokeWidth="6" />
+      <path d="M56 36L36 72" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
+      <path d="M72 36L92 72" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
+      <path d="M40 84H88" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
+    </svg>
+  ),
+  "Industry Exposure": (
+    <svg viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="M16 64C28 42 45 32 64 32C83 32 100 42 112 64C100 86 83 96 64 96C45 96 28 86 16 64Z"
+        stroke="currentColor"
+        strokeWidth="6"
+        strokeLinejoin="round"
+      />
+      <circle cx="64" cy="64" r="14" stroke="currentColor" strokeWidth="6" />
+      <circle cx="64" cy="64" r="4" fill="currentColor" />
+      <path d="M64 18V6" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
+      <path d="M24 28L16 20" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
+      <path d="M104 28L112 20" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
+    </svg>
+  ),
+  "Career Development": (
+    <svg viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="M20 96L48 68L66 86L104 48"
+        stroke="currentColor"
+        strokeWidth="6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M84 48H104V68"
+        stroke="currentColor"
+        strokeWidth="6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path d="M20 108H108" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
+    </svg>
+  ),
+};
+
 const eventHighlightImages = [
   "/galleryimages/off%20the%20record/28-_DSC0103.jpg",
   "/galleryimages/off%20the%20record/5-_DSC0021.jpg",
@@ -24,24 +73,25 @@ const eventHighlightImages = [
 export default function HomePage() {
   return (
     <>
-      <HomeIntroTyping />
-
+      {/* ── HERO ───────────────────────────────────────────── */}
       <section className="mix-hero-stage">
         <div className="mix-hero-overlay px-4 sm:px-6 lg:px-8">
-          <div className="mix-hero-shell mx-auto flex min-h-full w-full max-w-6xl flex-col justify-between py-5 sm:py-8 lg:py-10">
+          <div className="mix-hero-shell mx-auto flex min-h-full w-full max-w-7xl flex-col justify-end py-5 sm:py-8 lg:py-10">
             <ScrollReveal className="mix-hero-main" variant="up">
-              <p className="mix-kicker mix-kicker-light mb-4">Harvard + Berklee Music Industry Network</p>
-              <h1 className="mix-hero-title">
-                One network. Endless sound.
+              <p className="mix-kicker mb-7">Harvard × Berklee Music Industry Network</p>
+              <h1 className="mix-hero-title mb-7">
+                One network.
+                <br />
+                <em>Endless sound.</em>
               </h1>
-              <p className="mix-hero-copy mt-5 mb-0 text-base sm:text-lg">
-                The Mix helps students create momentum through practical programming,
-                strong peer collaboration, and direct industry access across Harvard and
-                Berklee, with members from Babson, Northeastern, and Emerson.
+              <p className="mix-hero-copy mb-10 text-base">
+                The Mix helps students build momentum through practical programming, peer
+                collaboration, and direct industry access — with members from Babson,
+                Northeastern, and Emerson.
               </p>
 
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/programs" className="mix-button-primary">
+              <div className="mb-20 flex flex-wrap gap-3">
+                <Link href="/programs" className="mix-button-primary mix-button-arrow">
                   Explore Programs
                 </Link>
                 <Link href="/contact" className="mix-button-secondary">
@@ -51,11 +101,11 @@ export default function HomePage() {
             </ScrollReveal>
 
             <ScrollReveal className="mix-hero-aside" delay={140} variant="up">
-              <ul className="mix-hero-stat-grid">
+              <ul className="mix-hero-stats">
                 {quickStats.map((item) => (
                   <li key={item.label} className="mix-hero-stat">
-                    <span className="mix-stat-label">{item.label}</span>
-                    <span className="mix-stat-value">{item.value}</span>
+                    <span className="mix-hero-stat-value">{item.value}</span>
+                    <span className="mix-hero-stat-label">{item.label}</span>
                   </li>
                 ))}
               </ul>
@@ -64,72 +114,37 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mix-focus-stage px-4 sm:px-6 lg:px-8">
-        <div className="mix-focus-wrap mx-auto w-full max-w-6xl">
-          <ScrollReveal variant="left">
-            <p className="mix-kicker mb-2">Core Pillars</p>
-            <h2 className="mix-section-title">What We Focus On</h2>
+      {/* ── TYPEWRITER ─────────────────────────────────────── */}
+      <HomeTypewriter />
+
+      {/* ── PILLARS ────────────────────────────────────────── */}
+      <section id="hub" className="mix-pillars-stage px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto w-full max-w-7xl">
+          <ScrollReveal variant="left" className="mix-pillars-head">
+            <div>
+              <p className="mix-kicker mb-5">Core Pillars</p>
+              <h2 className="mix-section-title">What We Focus On</h2>
+            </div>
           </ScrollReveal>
 
-          <div className="mix-focus-grid">
+          <div className="mix-pillars-grid">
             {pillars.map((pillar, index) => (
               <ScrollReveal
                 key={pillar.title}
-                delay={index * 120}
+                delay={index * 90}
                 variant={pillarRevealVariants[index] ?? "up"}
               >
-                <article className="mix-focus-pillar">
-                  <p className="mix-focus-index">{String(index + 1).padStart(2, "0")}</p>
-                  <h3 className="mix-focus-title">{pillar.title}</h3>
-                  {pillar.title === "Artist Networking" ? (
-                    <div className="mix-focus-icon" aria-hidden="true">
-                      <svg viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <circle cx="64" cy="28" r="12" stroke="currentColor" strokeWidth="6" />
-                        <circle cx="28" cy="84" r="12" stroke="currentColor" strokeWidth="6" />
-                        <circle cx="100" cy="84" r="12" stroke="currentColor" strokeWidth="6" />
-                        <path d="M56 36L36 72" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
-                        <path d="M72 36L92 72" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
-                        <path d="M40 84H88" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
-                      </svg>
-                    </div>
-                  ) : pillar.title === "Industry Exposure" ? (
-                    <div className="mix-focus-icon" aria-hidden="true">
-                      <svg viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path
-                          d="M16 64C28 42 45 32 64 32C83 32 100 42 112 64C100 86 83 96 64 96C45 96 28 86 16 64Z"
-                          stroke="currentColor"
-                          strokeWidth="6"
-                          strokeLinejoin="round"
-                        />
-                        <circle cx="64" cy="64" r="14" stroke="currentColor" strokeWidth="6" />
-                        <circle cx="64" cy="64" r="4" fill="currentColor" />
-                        <path d="M64 18V6" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
-                        <path d="M24 28L16 20" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
-                        <path d="M104 28L112 20" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
-                      </svg>
-                    </div>
-                  ) : pillar.title === "Career Development" ? (
-                    <div className="mix-focus-icon" aria-hidden="true">
-                      <svg viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path
-                          d="M20 96L48 68L66 86L104 48"
-                          stroke="currentColor"
-                          strokeWidth="6"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                        <path
-                          d="M84 48H104V68"
-                          stroke="currentColor"
-                          strokeWidth="6"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                        <path d="M20 108H108" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
-                      </svg>
-                    </div>
-                  ) : null}
-                  <p className="mix-copy mt-3 mb-0 text-sm sm:text-base">{pillar.description}</p>
+                <article className="mix-pillar">
+                  <div className="mix-pillar-top">
+                    <span className="mix-pillar-index">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="mix-pillar-icon" aria-hidden="true">
+                      {pillarIcons[pillar.title]}
+                    </span>
+                  </div>
+                  <h3 className="mix-pillar-title">{pillar.title}</h3>
+                  <p className="mix-copy mix-pillar-body">{pillar.description}</p>
                 </article>
               </ScrollReveal>
             ))}
@@ -137,14 +152,20 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mix-image-break px-4 sm:px-6 lg:px-8">
-        <div className="mix-image-break-inner mx-auto w-full max-w-6xl">
-          <ScrollReveal variant="left">
-            <p className="mix-kicker mb-2">From Our Last Event</p>
-            <h2 className="mix-section-title">OFF THE RECORD</h2>
+      {/* ── OFF THE RECORD ─────────────────────────────────── */}
+      <section id="events" className="mix-image-break px-4 sm:px-6 lg:px-8">
+        <div className="mix-image-break-inner mx-auto w-full max-w-7xl">
+          <ScrollReveal variant="left" className="mix-section-head">
+            <div>
+              <p className="mix-kicker mb-5">Recent Programming</p>
+              <h2 className="mix-section-title">Off The Record</h2>
+            </div>
+            <Link href="/events/gallery" className="mix-section-link">
+              View all events
+            </Link>
           </ScrollReveal>
 
-          <div className="mix-image-break-grid mt-6">
+          <div className="mix-image-break-grid mt-12">
             {eventHighlightImages.map((src, index) => (
               <ScrollReveal key={src} delay={index * 70} variant="up">
                 <figure className="mix-image-tile">
@@ -162,31 +183,32 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mix-home-moments-stage px-4 pt-10 pb-10 sm:px-6 sm:pt-12 lg:px-8 lg:pt-14 lg:pb-14">
-        <div className="mix-home-moments-inner mx-auto w-full max-w-6xl">
+      {/* ── UPCOMING MOMENTS ───────────────────────────────── */}
+      <section className="mix-home-moments-stage px-4 pt-24 pb-24 sm:px-6 lg:px-8">
+        <div className="mix-home-moments-inner mx-auto w-full max-w-7xl">
           <ScrollReveal variant="left">
-            <p className="mix-kicker mb-2">Calendar</p>
+            <p className="mix-kicker mb-5">Calendar</p>
             <h2 className="mix-section-title">Upcoming Moments</h2>
           </ScrollReveal>
 
-          <div className="mt-6 grid gap-3.5">
+          <div className="mt-12 grid gap-4">
             {upcomingMoments.length > 0 ? (
               upcomingMoments.map((item, index) => (
                 <ScrollReveal key={item.title} delay={index * 120} variant="up">
-                  <article className="mix-surface mix-event-card p-5 sm:p-6">
+                  <article className="mix-surface mix-event-card p-6 sm:p-7">
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                       <div>
                         <h3 className="mix-card-title">{item.title}</h3>
                         <p className="mix-copy mt-2 mb-0">{item.detail}</p>
                       </div>
-                      <p className="mix-kicker mix-date-chip mt-1 whitespace-nowrap">{item.date}</p>
+                      <p className="mix-date-chip mt-1 whitespace-nowrap">{item.date}</p>
                     </div>
                   </article>
                 </ScrollReveal>
               ))
             ) : (
               <ScrollReveal variant="up">
-                <article className="mix-surface mix-event-card p-5 sm:p-6">
+                <article className="mix-surface mix-event-card p-6 sm:p-7">
                   <p className="mix-kicker mb-3">No events posted yet</p>
                   <h3 className="mix-card-title">Stay tuned for upcoming events.</h3>
                   <p className="mix-copy mt-2 mb-0">
@@ -196,6 +218,33 @@ export default function HomePage() {
               </ScrollReveal>
             )}
           </div>
+        </div>
+      </section>
+
+      {/* ── JOIN CTA ───────────────────────────────────────── */}
+      <section id="join" className="mix-join-stage px-4 sm:px-6 lg:px-8">
+        <div className="mix-join-inner mx-auto w-full max-w-xl text-center">
+          <ScrollReveal variant="up">
+            <span className="mix-join-rule" aria-hidden="true" />
+            <p className="mix-kicker mix-kicker-center mix-join-kicker">Membership</p>
+            <h2 className="mix-join-title">
+              Ready to be part
+              <br />
+              of the mix?
+            </h2>
+            <p className="mix-copy mix-join-copy">
+              Applications open each semester. We look for students serious about music —
+              whether you make it, market it, or fund it.
+            </p>
+            <div className="mix-join-actions">
+              <Link href="/students/apply" className="mix-button-primary mix-button-arrow">
+                Apply for Membership
+              </Link>
+              <Link href="/contact" className="mix-button-secondary">
+                Contact Us
+              </Link>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
     </>

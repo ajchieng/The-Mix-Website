@@ -6,7 +6,7 @@ export default function AboutMissionPage() {
   return (
     <section className="mix-mission-stage">
       <div className="mix-mission-panel mix-mission-panel-primary px-4 sm:px-6 lg:px-8">
-        <div className="mix-mission-layout mx-auto w-full max-w-6xl">
+        <div className="mix-mission-layout mx-auto w-full max-w-7xl">
           <ScrollReveal variant="left">
             <article className="mix-mission-copy">
               <p className="mix-kicker mb-3">About Us</p>
@@ -37,7 +37,7 @@ export default function AboutMissionPage() {
       </div>
 
       <div className="mix-mission-panel mix-mission-panel-secondary px-4 sm:px-6 lg:px-8">
-        <div className="mix-mission-layout mix-mission-layout-reverse mx-auto w-full max-w-6xl">
+        <div className="mix-mission-layout mix-mission-layout-reverse mx-auto w-full max-w-7xl">
           <ScrollReveal variant="left">
             <figure className="mix-mission-image-wrap">
               <Image
@@ -54,7 +54,6 @@ export default function AboutMissionPage() {
             <article className="mix-mission-copy">
               <p className="mix-kicker mb-3">How We Operate</p>
               <h2 className="mix-section-title">Practical, Collaborative, Real</h2>
-              <br></br>
               <ul className="mix-mission-points mt-8 sm:mt-9">
                 <li className="mix-mission-point">
                   <span className="mix-mission-point-index">01</span>

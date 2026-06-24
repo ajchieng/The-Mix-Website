@@ -1,7 +1,6 @@
 import { readdir } from "node:fs/promises";
 import path from "node:path";
 
-import { HomeIntroTyping } from "@/components/HomeIntroTyping";
 import { EventsGalleryClient } from "@/components/EventsGalleryClient";
 
 const IMAGE_EXTENSIONS = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif", ".gif"]);
@@ -85,8 +84,6 @@ export default async function EventsGalleryPage() {
 
   return (
     <>
-      <HomeIntroTyping copy="events gallery" ariaLabel="Events gallery introduction" />
-
       <section className="mix-gallery-page px-4 pb-12 pt-8 sm:px-6 sm:pt-10 lg:px-8 lg:pb-16 lg:pt-12">
         <div className="mx-auto w-full max-w-6xl">
           <h1 className="mix-sr-only">Events Gallery</h1>

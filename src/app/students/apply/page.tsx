@@ -1,10 +1,6 @@
-import { HomeIntroTyping } from "@/components/HomeIntroTyping";
-
 export default function StudentsApplyPage() {
   return (
     <>
-      <HomeIntroTyping copy="apply to join the mix" ariaLabel="Apply page introduction" />
-
       <section className="px-4 pb-12 pt-10 sm:px-6 lg:px-8 lg:pb-16 lg:pt-14">
         <div className="mx-auto w-full max-w-6xl">
           <div className="mix-apply-intro reveal p-6 sm:p-8 lg:p-10">
