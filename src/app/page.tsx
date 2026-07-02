@@ -130,7 +130,6 @@ export default function HomePage() {
         <div className="mx-auto w-full max-w-7xl">
           <ScrollReveal variant="left" className="mix-pillars-head">
             <div>
-              <p className="mix-kicker mb-5">Core Pillars</p>
               <h2 className="mix-section-title">What We Focus On</h2>
             </div>
           </ScrollReveal>
@@ -165,7 +164,6 @@ export default function HomePage() {
         <div className="mix-image-break-inner mx-auto w-full max-w-7xl">
           <ScrollReveal variant="left" className="mix-section-head">
             <div>
-              <p className="mix-kicker mb-5">Recent Programming</p>
               <h2 className="mix-section-title">Off The Record</h2>
             </div>
             <Link href="/events/gallery" className="mix-section-link">
@@ -192,40 +190,52 @@ export default function HomePage() {
       </section>
 
       {/* ── UPCOMING MOMENTS ───────────────────────────────── */}
-      <section className="mix-home-moments-stage px-4 pt-24 pb-24 sm:px-6 lg:px-8">
+      <section className="mix-home-moments-stage px-4 pt-20 pb-20 sm:px-6 lg:px-8 lg:pt-24 lg:pb-24">
         <div className="mix-home-moments-inner mx-auto w-full max-w-7xl">
-          <ScrollReveal variant="left">
-            <p className="mix-kicker mb-5">Calendar</p>
-            <h2 className="mix-section-title">Upcoming Moments</h2>
-          </ScrollReveal>
-
-          <div className="mt-12 grid gap-4">
-            {upcomingMoments.length > 0 ? (
-              upcomingMoments.map((item, index) => (
-                <ScrollReveal key={item.title} delay={index * 120} variant="up">
-                  <article className="mix-surface mix-event-card p-6 sm:p-7">
-                    <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                      <div>
-                        <h3 className="mix-card-title">{item.title}</h3>
-                        <p className="mix-copy mt-2 mb-0">{item.detail}</p>
-                      </div>
-                      <p className="mix-date-chip mt-1 whitespace-nowrap">{item.date}</p>
-                    </div>
-                  </article>
-                </ScrollReveal>
-              ))
-            ) : (
-              <ScrollReveal variant="up">
-                <article className="mix-surface mix-event-card p-6 sm:p-7">
-                  <p className="mix-kicker mb-3">No events posted yet</p>
-                  <h3 className="mix-card-title">Stay tuned for upcoming events.</h3>
-                  <p className="mix-copy mt-2 mb-0">
-                    We are planning the next Mix calendar now. Check back soon for new dates.
-                  </p>
-                </article>
+          {upcomingMoments.length > 0 ? (
+            <>
+              <ScrollReveal variant="left">
+                <h2 className="mix-section-title">Upcoming Moments</h2>
               </ScrollReveal>
-            )}
-          </div>
+
+              <div className="mt-12 grid gap-4">
+                {upcomingMoments.map((item, index) => (
+                  <ScrollReveal key={item.title} delay={index * 120} variant="up">
+                    <article className="mix-surface mix-event-card p-6 sm:p-7">
+                      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                        <div>
+                          <h3 className="mix-card-title">{item.title}</h3>
+                          <p className="mix-copy mt-2 mb-0">{item.detail}</p>
+                        </div>
+                        <p className="mix-date-chip mt-1 whitespace-nowrap">{item.date}</p>
+                      </div>
+                    </article>
+                  </ScrollReveal>
+                ))}
+              </div>
+            </>
+          ) : (
+            <ScrollReveal variant="up">
+              <div className="mix-empty-band">
+                <h2 className="mix-empty-title">The next one hits the list first.</h2>
+                <p className="mix-copy">
+                  We&rsquo;re planning the next Mix semester now. Mailing-list members hear
+                  about new dates before they&rsquo;re posted anywhere else.
+                </p>
+                <div className="mix-empty-actions">
+                  <Link
+                    href="/students/mailing-list"
+                    className="mix-button-primary mix-button-arrow"
+                  >
+                    Join the mailing list
+                  </Link>
+                  <Link href="/events/calendar" className="mix-button-secondary">
+                    View calendar
+                  </Link>
+                </div>
+              </div>
+            </ScrollReveal>
+          )}
         </div>
       </section>
 

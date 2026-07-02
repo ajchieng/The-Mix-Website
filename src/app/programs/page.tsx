@@ -18,40 +18,48 @@ const programs = [
   },
 ];
 
-const revealByIndex = ["reveal", "reveal reveal-delay-1", "reveal reveal-delay-2"];
-
 export default function ProgramsPage() {
   return (
-    <section className="px-4 pb-12 pt-10 sm:px-6 lg:px-8 lg:pb-16 lg:pt-14">
+    <section className="px-4 sm:px-6 lg:px-8">
       <div className="mx-auto w-full max-w-6xl">
-        <p className="mix-kicker mb-3">Programs</p>
-        <h1 className="mix-page-title">
-          Practical pathways from campus talent to industry impact.
-        </h1>
+        <header className="mix-page-head">
+          <p className="mix-page-label">Programs</p>
+          <div className="mix-page-head-cols">
+            <h1 className="mix-page-title">
+              Practical pathways from campus talent to industry impact.
+            </h1>
+            <p className="mix-copy">
+              Recurring programming across the semester, built around three things:
+              access, craft, and execution.
+            </p>
+          </div>
+        </header>
 
-        <div className="mt-7 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {programs.map((program, index) => (
-            <article
-              key={program.title}
-              className={`mix-surface h-full p-5 sm:p-6 ${revealByIndex[index] ?? "reveal"}`}
-            >
-              <h2 className="mix-card-title">{program.title}</h2>
-              <p className="mix-copy mt-3 mb-0">{program.description}</p>
-            </article>
-          ))}
-        </div>
-
-        <div className="mt-11">
-          <h2 className="mix-section-title">Partner Benefits</h2>
-          <div className="mt-6 grid gap-3">
-            {partnerBenefits.map((benefit, index) => (
-              <article
-                key={benefit}
-                className={`mix-surface p-4 sm:p-5 ${revealByIndex[index] ?? "reveal"}`}
-              >
-                <p className="mix-copy m-0">{benefit}</p>
-              </article>
+        <div className="mix-page-body">
+          <ul className="mix-row-list reveal">
+            {programs.map((program) => (
+              <li key={program.title} className="mix-row">
+                <h2 className="mix-row-title">{program.title}</h2>
+                <p className="mix-copy">{program.description}</p>
+              </li>
             ))}
+          </ul>
+
+          <div className="mix-split-section reveal reveal-delay-1">
+            <div>
+              <h2 className="mix-section-title">Partner Benefits</h2>
+              <p className="mix-copy">
+                For labels, managers, and brands who want a direct line to Boston&rsquo;s
+                student music community.
+              </p>
+            </div>
+            <ul className="mix-row-list">
+              {partnerBenefits.map((benefit) => (
+                <li key={benefit} className="mix-row mix-row-plain">
+                  <p className="mix-copy">{benefit}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

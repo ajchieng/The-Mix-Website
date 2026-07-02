@@ -29,15 +29,17 @@ const founders = [
 
 export default function AboutFounderPage() {
   return (
-    <section className="mix-founder-stage px-4 pb-12 pt-10 sm:px-6 lg:px-8 lg:pb-16 lg:pt-14">
+    <section className="mix-founder-stage px-4 pb-12 sm:px-6 lg:px-8 lg:pb-16">
       <div className="mix-founder-inner mx-auto w-full max-w-6xl">
-        <div className="mix-founder-intro reveal">
-          <p className="mix-kicker mb-3">The Team</p>
-          <h1 className="mix-page-title">Our Founders</h1>
-          <p className="mix-copy mt-5 mb-0 text-base sm:text-lg">
-            Meet the co-founders building The Mix across music, media, and community.
-          </p>
-        </div>
+        <header className="mix-page-head reveal">
+          <p className="mix-page-label">The Team</p>
+          <div className="mix-page-head-cols">
+            <h1 className="mix-page-title">Our Founders</h1>
+            <p className="mix-copy">
+              Meet the co-founders building The Mix across music, media, and community.
+            </p>
+          </div>
+        </header>
 
         <div className="mix-founder-stack">
           {founders.map((founder, index) => (

@@ -66,13 +66,6 @@ export default function RootLayout({
           data-* attributes onto <body> before hydration, which React would
           otherwise flag as a mismatch. */}
       <body className="antialiased" suppressHydrationWarning>
-        <script
-          // Set the saved theme before first paint so the page never flashes
-          // the wrong palette. Defaults to "mono" (the minimal look).
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("mix-theme");document.documentElement.setAttribute("data-theme",t==="glow"?"glow":"mono");}catch(e){document.documentElement.setAttribute("data-theme","mono");}})();`,
-          }}
-        />
         <div className="mix-site-shell">
           <NavBar />
           <main>{children}</main>

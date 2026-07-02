@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 const defaultPhrases = [
-  "industry access you can't chat gpt",
+  "industry access you can't google",
   "a room where doors actually open",
   "real relationships. real industry.",
 ];

@@ -51,7 +51,7 @@ export function MailingListForm() {
   }
 
   return (
-    <form className="mix-form mt-6" onSubmit={onSubmit}>
+    <form className="mix-form" onSubmit={onSubmit}>
       <label className="mix-form-field">
         <span className="mix-form-label">School</span>
         <input

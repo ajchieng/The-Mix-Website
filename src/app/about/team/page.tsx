@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 const teamMembers = [
   {
@@ -12,18 +13,18 @@ const teamMembers = [
 
 export default function AboutTeamPage() {
   return (
-    <>
-      <section className="mix-team-stage px-4 pb-12 pt-10 sm:px-6 lg:px-8 lg:pb-16 lg:pt-14">
-        <div className="mx-auto w-full max-w-6xl">
-          <div className="mix-team-intro reveal">
-            <p className="mix-kicker mb-3">About Us</p>
+    <section className="mix-team-stage px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-6xl">
+        <header className="mix-page-head">
+          <p className="mix-page-label">The Team</p>
+          <div className="mix-page-head-cols">
             <h1 className="mix-page-title">Our Team</h1>
-            <p className="mix-copy mt-5 mb-0 text-base sm:text-lg">
-              Meet the musicians shaping The Mix.
-            </p>
+            <p className="mix-copy">Meet the musicians and operators shaping The Mix.</p>
           </div>
+        </header>
 
-          <div className="mix-team-grid reveal reveal-delay-1 mt-8" aria-label="Team profiles">
+        <div className="mix-page-body">
+          <div className="mix-team-grid reveal" aria-label="Team profiles">
             {teamMembers.map((member) => (
               <article key={member.name} className="mix-team-member">
                 <div className="mix-team-headshot-wrap">
@@ -44,9 +45,24 @@ export default function AboutTeamPage() {
                 </div>
               </article>
             ))}
+
+            <article className="mix-team-open-slot">
+              <span className="mix-team-open-slot-mark" aria-hidden="true">
+                +
+              </span>
+              <h2 className="mix-card-title">This roster is growing</h2>
+              <p className="mix-copy">
+                Full team profiles are on the way — and applications open each semester.
+              </p>
+              <div>
+                <Link href="/students/apply" className="mix-button-secondary">
+                  Apply to join
+                </Link>
+              </div>
+            </article>
           </div>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

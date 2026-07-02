@@ -84,9 +84,18 @@ export default async function EventsGalleryPage() {
 
   return (
     <>
-      <section className="mix-gallery-page px-4 pb-12 pt-8 sm:px-6 sm:pt-10 lg:px-8 lg:pb-16 lg:pt-12">
+      <section className="mix-gallery-page px-4 pb-12 sm:px-6 lg:px-8 lg:pb-16">
         <div className="mx-auto w-full max-w-6xl">
-          <h1 className="mix-sr-only">Events Gallery</h1>
+          <header className="mix-page-head">
+            <p className="mix-page-label">Events</p>
+            <div className="mix-page-head-cols">
+              <h1 className="mix-page-title">Gallery</h1>
+              <p className="mix-copy">
+                Panels, listening rooms, and late conversations — scenes from recent Mix
+                programming.
+              </p>
+            </div>
+          </header>
 
           {eventSections.length === 0 ? (
             <div className="mix-surface reveal p-5 sm:p-6">

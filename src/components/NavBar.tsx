@@ -5,8 +5,6 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-import { ThemeToggle } from "@/components/ThemeToggle";
-
 const eventsMenu = [
   { label: "Gallery", href: "/events/gallery" },
   { label: "Calendar", href: "/events/calendar" },
@@ -81,12 +79,12 @@ export function NavBar() {
 
         <nav className="mix-nav-links" aria-label="Primary">
           <div className="mix-nav-dropdown">
-            <button type="button" className="mix-nav-link mix-nav-link-trigger" aria-haspopup="menu">
+            <button type="button" className="mix-nav-link mix-nav-link-trigger">
               The Hub
             </button>
-            <div className="mix-nav-menu" role="menu" aria-label="Events">
+            <div className="mix-nav-menu" aria-label="Events">
               {eventsMenu.map((item) => (
-                <Link key={item.href} href={item.href} className="mix-nav-menu-link" role="menuitem">
+                <Link key={item.href} href={item.href} className="mix-nav-menu-link">
                   {item.label}
                 </Link>
               ))}
@@ -94,12 +92,12 @@ export function NavBar() {
           </div>
 
           <div className="mix-nav-dropdown">
-            <button type="button" className="mix-nav-link mix-nav-link-trigger" aria-haspopup="menu">
+            <button type="button" className="mix-nav-link mix-nav-link-trigger">
               Join The Mix
             </button>
-            <div className="mix-nav-menu" role="menu" aria-label="Students">
+            <div className="mix-nav-menu" aria-label="Students">
               {studentsMenu.map((item) => (
-                <Link key={item.href} href={item.href} className="mix-nav-menu-link" role="menuitem">
+                <Link key={item.href} href={item.href} className="mix-nav-menu-link">
                   {item.label}
                 </Link>
               ))}
@@ -107,12 +105,12 @@ export function NavBar() {
           </div>
 
           <div className="mix-nav-dropdown">
-            <button type="button" className="mix-nav-link mix-nav-link-trigger" aria-haspopup="menu">
+            <button type="button" className="mix-nav-link mix-nav-link-trigger">
               The Team
             </button>
-            <div className="mix-nav-menu" role="menu" aria-label="About Us">
+            <div className="mix-nav-menu" aria-label="About Us">
               {aboutMenu.map((item) => (
-                <Link key={item.href} href={item.href} className="mix-nav-menu-link" role="menuitem">
+                <Link key={item.href} href={item.href} className="mix-nav-menu-link">
                   {item.label}
                 </Link>
               ))}
@@ -129,7 +127,6 @@ export function NavBar() {
         </nav>
 
         <div className="mix-nav-actions">
-          <ThemeToggle />
           <a
             href="https://www.instagram.com/themixnetwork_/reels/"
             target="_blank"
