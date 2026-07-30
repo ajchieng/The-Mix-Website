@@ -1,33 +1,26 @@
-const APPLICATION_EMAIL = "themix@harvard.edu";
+import type { Metadata } from "next";
+import Link from "next/link";
 
-const APPLICATION_SUBJECT = "The Mix — Membership Application";
+import { MembershipApplicationForm } from "@/components/MembershipApplicationForm";
+import { buildPageMetadata } from "@/lib/metadata";
 
-const APPLICATION_BODY = `Hi The Mix team,
-
-I'd like to apply for membership. A bit about me:
-
-• Name:
-• School & year:
-• What I do (artist / producer / business / media / other):
-• Links to my work (music, portfolio, socials):
-• Why I want to join The Mix:
-
-Thanks!`;
-
-const applicationHref = `mailto:${APPLICATION_EMAIL}?subject=${encodeURIComponent(
-  APPLICATION_SUBJECT,
-)}&body=${encodeURIComponent(APPLICATION_BODY)}`;
+export const metadata: Metadata = buildPageMetadata({
+  path: "/students/apply",
+  title: "Apply",
+  description:
+    "Apply for membership in The Mix, the Harvard and Berklee music-industry network for student artists and operators.",
+});
 
 const applicationSteps = [
   {
-    title: "Written Application",
+    title: "Written application",
     detail:
-      "First, complete a written application sharing your interests, current work, and why you want to join The Mix.",
+      "Share your interests, current work, and what you want to build with the community.",
   },
   {
-    title: "Second-Round Interview",
+    title: "Second-round interview",
     detail:
-      "Selected applicants are invited to a short second-round interview to discuss fit, goals, and how they want to contribute.",
+      "Selected applicants join a short conversation about fit, goals, and how they want to contribute.",
   },
 ];
 
@@ -35,48 +28,44 @@ export default function StudentsApplyPage() {
   return (
     <section className="px-4 sm:px-6 lg:px-8">
       <div className="mx-auto w-full max-w-6xl">
-        <header className="mix-page-head">
-          <p className="mix-page-label">Students</p>
+        <header className="mix-page-head mix-apply-head">
           <div className="mix-page-head-cols">
-            <h1 className="mix-page-title">Apply to Join The Mix</h1>
-            <p className="mix-copy">
-              Applications open each semester for students across Harvard and Berklee,
-              with members from Babson, Northeastern, and Emerson interested in music,
-              production, strategy, and creative collaboration.
-            </p>
-          </div>
-          <div className="reveal flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
-            <a className="mix-button-primary mix-button-arrow" href={applicationHref}>
-              Start your application
-            </a>
-            <p className="mix-copy m-0 max-w-md text-sm">
-              Opens a pre-filled email to {APPLICATION_EMAIL} — tell us about yourself
-              and we&rsquo;ll be in touch.
+            <h1 className="mix-page-title">Bring what you do into the room.</h1>
+            <p className="mix-copy mix-page-standfirst">
+              Membership is open to students across Harvard and Berklee, with members
+              from Babson, Northeastern, and Emerson. Artists and operators belong here.
             </p>
           </div>
         </header>
 
-        <div className="mix-page-body">
-          <div className="mix-split-section reveal reveal-delay-1">
-            <div>
-              <h2 className="mix-section-title">Application Process</h2>
-              <p className="mix-copy">
-                Two steps. We read every application, and no prior industry experience
-                is required.
-              </p>
-            </div>
-            <ol className="mix-row-list">
+        <div className="mix-apply-layout">
+          <MembershipApplicationForm />
+
+          <aside className="mix-application-process">
+            <h2 className="mix-section-title">What happens next</h2>
+            <p className="mix-copy">
+              We read every application. No prior industry experience is required.
+            </p>
+            <ol className="mix-process-list">
               {applicationSteps.map((step, index) => (
-                <li key={step.title} className="mix-row">
-                  <h3 className="mix-row-title">
-                    <span className="mix-row-index">{String(index + 1).padStart(2, "0")}</span>
-                    {step.title}
-                  </h3>
-                  <p className="mix-copy">{step.detail}</p>
+                <li key={step.title}>
+                  <span className="mix-process-index">{index + 1}</span>
+                  <div>
+                    <h3 className="mix-card-title">{step.title}</h3>
+                    <p className="mix-copy">{step.detail}</p>
+                  </div>
                 </li>
               ))}
             </ol>
-          </div>
+            <div className="mix-application-aside-links">
+              <Link href="/students/faqs" className="mix-inline-link">
+                Read student FAQs
+              </Link>
+              <Link href="/students/mailing-list" className="mix-inline-link">
+                Not ready? Join the mailing list
+              </Link>
+            </div>
+          </aside>
         </div>
       </div>
     </section>

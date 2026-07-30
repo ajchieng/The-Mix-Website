@@ -1,17 +1,22 @@
 "use client";
 
 import Image from "next/image";
-import { MouseEvent, useEffect, useRef, useState } from "react";
+import { PointerEvent, useEffect, useMemo, useRef, useState } from "react";
 
 type GalleryImage = {
   alt: string;
+  blurDataURL: string;
+  caption: string;
+  height: number;
   key: string;
   src: string;
+  width: number;
 };
 
 type GallerySection = {
   eventFolder: string;
   eventLabel: string;
+  eventDescription: string;
   images: GalleryImage[];
 };
 
@@ -20,93 +25,115 @@ type EventsGalleryClientProps = {
 };
 
 export function EventsGalleryClient({ sections }: EventsGalleryClientProps) {
-  const [activeImage, setActiveImage] = useState<GalleryImage | null>(null);
-  const lightboxRef = useRef<HTMLDivElement | null>(null);
+  const allImages = useMemo(() => sections.flatMap((section) => section.images), [sections]);
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const dialogRef = useRef<HTMLDialogElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const openerRef = useRef<HTMLButtonElement | null>(null);
-
-  function openImage(image: GalleryImage, event: MouseEvent<HTMLButtonElement>) {
-    openerRef.current = event.currentTarget;
-    setActiveImage(image);
-  }
+  const pointerStartRef = useRef<number | null>(null);
+  const isOpen = activeIndex !== null;
+  const activeImage = activeIndex === null ? null : allImages[activeIndex];
 
   useEffect(() => {
-    if (!activeImage) {
+    const dialog = dialogRef.current;
+    if (!dialog || !isOpen) {
       return;
     }
 
     const previousOverflow = document.body.style.overflow;
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setActiveImage(null);
-        return;
-      }
-
-      if (event.key !== "Tab") {
-        return;
-      }
-
-      const focusableElements = lightboxRef.current?.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])',
-      );
-      const focusable = Array.from(focusableElements ?? []).filter(
-        (element) => element.offsetParent !== null,
-      );
-
-      if (focusable.length === 0) {
-        event.preventDefault();
-        return;
-      }
-
-      const firstElement = focusable[0];
-      const lastElement = focusable[focusable.length - 1];
-
-      if (event.shiftKey && document.activeElement === firstElement) {
-        event.preventDefault();
-        lastElement.focus();
-      } else if (!event.shiftKey && document.activeElement === lastElement) {
-        event.preventDefault();
-        firstElement.focus();
-      }
-    };
-
     document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKeyDown);
+
+    if (!dialog.open) {
+      dialog.showModal();
+    }
     window.requestAnimationFrame(() => closeButtonRef.current?.focus());
 
     return () => {
       document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", onKeyDown);
-      openerRef.current?.focus();
     };
-  }, [activeImage]);
+  }, [isOpen]);
+
+  function openImage(image: GalleryImage, opener: HTMLButtonElement) {
+    openerRef.current = opener;
+    setActiveIndex(allImages.findIndex((candidate) => candidate.key === image.key));
+  }
+
+  function closeImage() {
+    dialogRef.current?.close();
+    setActiveIndex(null);
+    window.requestAnimationFrame(() => openerRef.current?.focus());
+  }
+
+  function showPrevious() {
+    setActiveIndex((current) =>
+      current === null ? null : (current - 1 + allImages.length) % allImages.length,
+    );
+  }
+
+  function showNext() {
+    setActiveIndex((current) =>
+      current === null ? null : (current + 1) % allImages.length,
+    );
+  }
+
+  function onPointerDown(event: PointerEvent<HTMLDivElement>) {
+    pointerStartRef.current = event.clientX;
+  }
+
+  function onPointerUp(event: PointerEvent<HTMLDivElement>) {
+    if (pointerStartRef.current === null) {
+      return;
+    }
+
+    const distance = event.clientX - pointerStartRef.current;
+    pointerStartRef.current = null;
+
+    if (Math.abs(distance) < 48) {
+      return;
+    }
+
+    if (distance > 0) {
+      showPrevious();
+    } else {
+      showNext();
+    }
+  }
 
   return (
     <>
       <div className="mix-gallery-sections">
         {sections.map((section) => (
-          <section key={section.eventFolder} className="mix-gallery-section reveal">
-            <h2 className="mix-section-title">{section.eventLabel}</h2>
+          <section key={section.eventFolder} className="mix-gallery-section">
+            <header className="mix-gallery-section-head">
+              <h2>{section.eventLabel}</h2>
+              <p className="mix-copy">{section.eventDescription}</p>
+            </header>
+
             <div className="mix-gallery-grid">
               {section.images.map((image) => (
-                <figure key={image.key} className="mix-gallery-tile reveal">
+                <figure key={image.key} className="mix-gallery-tile">
                   <button
                     type="button"
                     className="mix-gallery-button"
-                    onClick={(event) => openImage(image, event)}
-                    aria-label={`View ${image.alt}`}
+                    onClick={(event) => openImage(image, event.currentTarget)}
+                    aria-label={`Open image: ${image.alt}`}
                   >
-                    <div className="mix-gallery-frame">
+                    <div
+                      className="mix-gallery-frame"
+                      style={{ aspectRatio: `${image.width} / ${image.height}` }}
+                    >
                       <Image
                         src={image.src}
                         alt={image.alt}
                         fill
-                        sizes="(min-width: 1024px) 42vw, (min-width: 640px) 44vw, 100vw"
+                        sizes="(min-width: 1100px) 52vw, (min-width: 700px) 48vw, 100vw"
                         className="mix-gallery-image"
+                        placeholder="blur"
+                        blurDataURL={image.blurDataURL}
                       />
                     </div>
                   </button>
+                  <figcaption>{image.caption}</figcaption>
                 </figure>
               ))}
             </div>
@@ -114,41 +141,81 @@ export function EventsGalleryClient({ sections }: EventsGalleryClientProps) {
         ))}
       </div>
 
-      {activeImage ? (
-        <div
-          ref={lightboxRef}
-          className="mix-gallery-lightbox"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="mix-gallery-lightbox-caption"
-          onClick={() => setActiveImage(null)}
-        >
-          <button
-            ref={closeButtonRef}
-            type="button"
-            className="mix-gallery-lightbox-close"
-            onClick={() => setActiveImage(null)}
-            aria-label="Close image"
+      <dialog
+        ref={dialogRef}
+        className="mix-gallery-lightbox"
+        aria-labelledby="mix-gallery-lightbox-caption"
+        onCancel={(event) => {
+          event.preventDefault();
+          closeImage();
+        }}
+        onClose={() => setActiveIndex(null)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) {
+            closeImage();
+          }
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowLeft") {
+            showPrevious();
+          }
+          if (event.key === "ArrowRight") {
+            showNext();
+          }
+        }}
+      >
+        {activeImage && activeIndex !== null ? (
+          <div
+            className="mix-gallery-lightbox-shell"
+            onPointerDown={onPointerDown}
+            onPointerUp={onPointerUp}
           >
-            Close
-          </button>
-          <div className="mix-gallery-lightbox-shell" onClick={(event) => event.stopPropagation()}>
+            <div className="mix-gallery-lightbox-bar">
+              <p aria-live="polite">
+                {activeIndex + 1} / {allImages.length}
+              </p>
+              <button
+                ref={closeButtonRef}
+                type="button"
+                className="mix-gallery-lightbox-close"
+                onClick={closeImage}
+                aria-label="Close image"
+              >
+                Close
+              </button>
+            </div>
             <div className="mix-gallery-lightbox-media">
               <Image
                 src={activeImage.src}
                 alt={activeImage.alt}
                 fill
-                sizes="92vw"
+                sizes="94vw"
                 className="mix-gallery-lightbox-image"
                 priority
               />
             </div>
-            <p id="mix-gallery-lightbox-caption" className="mix-gallery-lightbox-caption">
-              {activeImage.alt}
-            </p>
+            <div className="mix-gallery-lightbox-footer">
+              <button
+                type="button"
+                className="mix-gallery-lightbox-control"
+                onClick={showPrevious}
+                aria-label="Previous image"
+              >
+                ← Previous
+              </button>
+              <p id="mix-gallery-lightbox-caption">{activeImage.caption}</p>
+              <button
+                type="button"
+                className="mix-gallery-lightbox-control"
+                onClick={showNext}
+                aria-label="Next image"
+              >
+                Next →
+              </button>
+            </div>
           </div>
-        </div>
-      ) : null}
+        ) : null}
+      </dialog>
     </>
   );
 }

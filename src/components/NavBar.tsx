@@ -1,75 +1,109 @@
 "use client";
 
 import Image from "next/image";
-import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useId, useRef, useState } from "react";
 
-const eventsMenu = [
-  { label: "Gallery", href: "/events/gallery" },
-  { label: "Calendar", href: "/events/calendar" },
-];
+import { aboutLinks, eventsLinks, joinLinks, primaryNavigation } from "@/lib/site";
 
-const studentsMenu = [
-  { label: "Apply", href: "/students/apply" },
-  { label: "Mailing List", href: "/students/mailing-list" },
-  { label: "FAQs", href: "/students/faqs" },
-];
+type NavigationLink = {
+  label: string;
+  href: string;
+};
 
-const aboutMenu = [
-  { label: "Our Team", href: "/about/team" },
-  { label: "Our Founders", href: "/about/founder" },
-  { label: "Our Mission", href: "/about/mission" },
-];
+function isCurrentPath(pathname: string, href: string) {
+  return pathname === href;
+}
+
+function isCurrentSection(pathname: string, links: readonly NavigationLink[]) {
+  return links.some((link) => pathname === link.href);
+}
 
 export function NavBar() {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
   const pathname = usePathname();
+  const headerRef = useRef<HTMLElement | null>(null);
+  const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const menuIdPrefix = useId();
 
   useEffect(() => {
     setIsMobileOpen(false);
+    setOpenMenu(null);
   }, [pathname]);
 
   useEffect(() => {
     const desktopMedia = window.matchMedia("(min-width: 901px)");
-
     const onMediaChange = (event: MediaQueryListEvent) => {
       if (event.matches) {
         setIsMobileOpen(false);
       }
     };
 
-    if (desktopMedia.matches) {
-      setIsMobileOpen(false);
-    }
-
     desktopMedia.addEventListener("change", onMediaChange);
     return () => desktopMedia.removeEventListener("change", onMediaChange);
   }, []);
 
   useEffect(() => {
-    if (!isMobileOpen) {
-      return;
-    }
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = isMobileOpen ? "hidden" : previousOverflow;
 
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setIsMobileOpen(false);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isMobileOpen]);
+
+  useEffect(() => {
+    const onPointerDown = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) {
+        setOpenMenu(null);
       }
     };
 
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") {
+        return;
+      }
+
+      if (isMobileOpen) {
+        setIsMobileOpen(false);
+        return;
+      }
+
+      if (openMenu) {
+        setOpenMenu(null);
+        window.requestAnimationFrame(() => lastTriggerRef.current?.focus());
+      }
+    };
+
+    document.addEventListener("pointerdown", onPointerDown);
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [isMobileOpen]);
+
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isMobileOpen, openMenu]);
+
+  function toggleMenu(label: string, trigger: HTMLButtonElement) {
+    lastTriggerRef.current = trigger;
+    setOpenMenu((current) => (current === label ? null : label));
+  }
 
   return (
-    <header className="mix-nav sticky top-0 z-50">
+    <header ref={headerRef} className="mix-nav sticky top-0 z-50">
       <div className="mix-nav-rule" aria-hidden="true" />
       <div className="mix-nav-inner mx-auto w-full max-w-7xl px-4 sm:px-7 lg:px-8">
-        <Link href="/" className="mix-nav-brand" aria-label="The Mix — go to the homepage">
+        <Link
+          href="/"
+          className="mix-nav-brand"
+          aria-label="The Mix — go to the homepage"
+          aria-current={pathname === "/" ? "page" : undefined}
+        >
           <Image
             src="/homepageimages/mix_logo_white.svg"
-            alt="The Mix"
+            alt=""
             width={52}
             height={52}
             className="mix-nav-brand-logo"
@@ -78,52 +112,50 @@ export function NavBar() {
         </Link>
 
         <nav className="mix-nav-links" aria-label="Primary">
-          <div className="mix-nav-dropdown">
-            <button type="button" className="mix-nav-link mix-nav-link-trigger">
-              The Hub
-            </button>
-            <div className="mix-nav-menu" aria-label="Events">
-              {eventsMenu.map((item) => (
-                <Link key={item.href} href={item.href} className="mix-nav-menu-link">
+          {primaryNavigation.map((item) => {
+            if ("href" in item) {
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="mix-nav-link"
+                  aria-current={isCurrentPath(pathname, item.href) ? "page" : undefined}
+                >
                   {item.label}
                 </Link>
-              ))}
-            </div>
-          </div>
+              );
+            }
 
-          <div className="mix-nav-dropdown">
-            <button type="button" className="mix-nav-link mix-nav-link-trigger">
-              Join The Mix
-            </button>
-            <div className="mix-nav-menu" aria-label="Students">
-              {studentsMenu.map((item) => (
-                <Link key={item.href} href={item.href} className="mix-nav-menu-link">
+            const isOpen = openMenu === item.label;
+            const isActive = isCurrentSection(pathname, item.links);
+            const menuId = `${menuIdPrefix}-${item.label.toLowerCase()}`;
+
+            return (
+              <div key={item.label} className={`mix-nav-dropdown ${isOpen ? "is-open" : ""}`}>
+                <button
+                  type="button"
+                  className={`mix-nav-link mix-nav-link-trigger ${isActive ? "is-active" : ""}`}
+                  aria-expanded={isOpen}
+                  aria-controls={menuId}
+                  onClick={(event) => toggleMenu(item.label, event.currentTarget)}
+                >
                   {item.label}
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          <div className="mix-nav-dropdown">
-            <button type="button" className="mix-nav-link mix-nav-link-trigger">
-              The Team
-            </button>
-            <div className="mix-nav-menu" aria-label="About Us">
-              {aboutMenu.map((item) => (
-                <Link key={item.href} href={item.href} className="mix-nav-menu-link">
-                  {item.label}
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          <Link href="/contact" className="mix-nav-link">
-            Connect
-          </Link>
-
-          <Link href="/press" className="mix-nav-link">
-            Press
-          </Link>
+                </button>
+                <div id={menuId} className="mix-nav-menu" hidden={!isOpen}>
+                  {item.links.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className="mix-nav-menu-link"
+                      aria-current={isCurrentPath(pathname, link.href) ? "page" : undefined}
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
         </nav>
 
         <div className="mix-nav-actions">
@@ -132,24 +164,27 @@ export function NavBar() {
             target="_blank"
             rel="noopener noreferrer"
             className="mix-nav-social mix-nav-social-desktop"
-            aria-label="Instagram"
+            aria-label="The Mix on Instagram"
           >
             <Image
               src="/homepageimages/instagram-logo.svg"
               alt=""
-              aria-hidden="true"
               width={16}
               height={16}
               className="mix-nav-social-icon"
             />
           </a>
-          <Link href="/students/apply" className="mix-nav-cta">
-            Apply Now
+          <Link
+            href="/students/apply"
+            className="mix-nav-cta"
+            aria-current={pathname === "/students/apply" ? "page" : undefined}
+          >
+            Apply
           </Link>
           <button
             type="button"
             className={`mix-nav-mobile-toggle ${isMobileOpen ? "is-open" : ""}`}
-            aria-label="Toggle navigation menu"
+            aria-label={isMobileOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={isMobileOpen}
             aria-controls="mix-mobile-nav"
             onClick={() => setIsMobileOpen((previous) => !previous)}
@@ -167,71 +202,49 @@ export function NavBar() {
         aria-hidden={!isMobileOpen}
         inert={!isMobileOpen}
       >
-        <nav className="mix-nav-mobile-links" aria-label="Mobile Primary">
+        <nav className="mix-nav-mobile-links" aria-label="Mobile primary">
           <div className="mix-nav-mobile-group">
             <Link
-              href="/"
+              href="/programs"
               className="mix-nav-mobile-link mix-nav-mobile-link-strong"
-              onClick={() => setIsMobileOpen(false)}
+              aria-current={pathname === "/programs" ? "page" : undefined}
             >
-              Home
+              Programs
             </Link>
           </div>
 
-          <div className="mix-nav-mobile-group">
-            <p className="mix-nav-mobile-heading">The Hub</p>
-            {eventsMenu.map((item) => (
-              <Link
-                key={`mobile-${item.href}`}
-                href={item.href}
-                className="mix-nav-mobile-link"
-                onClick={() => setIsMobileOpen(false)}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </div>
-
-          <div className="mix-nav-mobile-group">
-            <p className="mix-nav-mobile-heading">Join The Mix</p>
-            {studentsMenu.map((item) => (
-              <Link
-                key={`mobile-${item.href}`}
-                href={item.href}
-                className="mix-nav-mobile-link"
-                onClick={() => setIsMobileOpen(false)}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </div>
-
-          <div className="mix-nav-mobile-group">
-            <p className="mix-nav-mobile-heading">The Team</p>
-            {aboutMenu.map((item) => (
-              <Link
-                key={`mobile-${item.href}`}
-                href={item.href}
-                className="mix-nav-mobile-link"
-                onClick={() => setIsMobileOpen(false)}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </div>
+          {[
+            { heading: "Events", links: eventsLinks },
+            { heading: "About", links: aboutLinks },
+            { heading: "Join", links: joinLinks },
+          ].map((group) => (
+            <div key={group.heading} className="mix-nav-mobile-group">
+              <p className="mix-nav-mobile-heading">{group.heading}</p>
+              {group.links.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="mix-nav-mobile-link"
+                  aria-current={pathname === link.href ? "page" : undefined}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+          ))}
 
           <div className="mix-nav-mobile-group">
             <Link
               href="/contact"
               className="mix-nav-mobile-link mix-nav-mobile-link-strong"
-              onClick={() => setIsMobileOpen(false)}
+              aria-current={pathname === "/contact" ? "page" : undefined}
             >
-              Connect
+              Contact
             </Link>
             <Link
               href="/press"
               className="mix-nav-mobile-link mix-nav-mobile-link-strong"
-              onClick={() => setIsMobileOpen(false)}
+              aria-current={pathname === "/press" ? "page" : undefined}
             >
               Press
             </Link>
@@ -240,9 +253,8 @@ export function NavBar() {
               target="_blank"
               rel="noopener noreferrer"
               className="mix-nav-mobile-link mix-nav-mobile-link-strong"
-              onClick={() => setIsMobileOpen(false)}
             >
-              Instagram
+              Instagram ↗
             </a>
           </div>
         </nav>

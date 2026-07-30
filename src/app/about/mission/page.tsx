@@ -1,81 +1,77 @@
+import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 
-import { ScrollReveal } from "@/components/ScrollReveal";
+import { buildPageMetadata } from "@/lib/metadata";
+
+export const metadata: Metadata = buildPageMetadata({
+  path: "/about/mission",
+  title: "Mission",
+  description:
+    "The Mix combines creative community with practical music-business education for students across Boston.",
+});
+
+const principles = [
+  "Artists and operators learn faster when they work in the same room.",
+  "Real projects teach what a slide deck cannot.",
+  "Industry access should open doors, not create another velvet rope.",
+];
 
 export default function AboutMissionPage() {
   return (
     <section className="mix-mission-stage">
       <div className="mix-mission-panel mix-mission-panel-primary px-4 sm:px-6 lg:px-8">
         <div className="mix-mission-layout mx-auto w-full max-w-7xl">
-          <ScrollReveal variant="left">
-            <article className="mix-mission-copy">
-              <p className="mix-kicker mb-3">About Us</p>
-              <h1 className="mix-page-title">Our Mission</h1>
-              <p className="mix-copy mt-5 mb-0 text-base sm:text-lg">
-                The Mix equips students to navigate music professionally by combining
-                creative community with practical business education.
-              </p>
-              <p className="mix-copy mt-4 mb-0">
-                We focus on building real momentum: stronger creative work, sharper
-                execution, and durable networks that continue beyond campus.
-              </p>
-            </article>
-          </ScrollReveal>
+          <article className="mix-mission-copy">
+            <h1 className="mix-page-title">Make the music world less distant.</h1>
+            <p className="mix-copy mix-page-standfirst">
+              The Mix equips students to navigate music professionally by combining a
+              serious creative community with practical business education.
+            </p>
+            <p className="mix-copy">
+              We focus on durable momentum: stronger work, sharper execution, and
+              relationships that continue long after campus.
+            </p>
+          </article>
 
-          <ScrollReveal variant="right">
-            <figure className="mix-mission-image-wrap">
-              <Image
-                src="/galleryimages/one%20fan%20to%20millions/DSC_5854.jpg"
-                alt="1 FAN TO MILLIONS event photo"
-                fill
-                sizes="(min-width: 1024px) 42vw, 100vw"
-                className="mix-mission-image"
-              />
-            </figure>
-          </ScrollReveal>
+          <figure className="mix-mission-image-wrap">
+            <Image
+              src="/galleryimages/one%20fan%20to%20millions/DSC_5854.jpg"
+              alt="Students and a guest speaker in conversation at 1 Fan to Millions"
+              fill
+              priority
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="mix-mission-image"
+            />
+          </figure>
         </div>
       </div>
 
       <div className="mix-mission-panel mix-mission-panel-secondary px-4 sm:px-6 lg:px-8">
         <div className="mix-mission-layout mix-mission-layout-reverse mx-auto w-full max-w-7xl">
-          <ScrollReveal variant="left">
-            <figure className="mix-mission-image-wrap">
-              <Image
-                src="/galleryimages/off%20the%20record/31-_DSC0113.jpg"
-                alt="OFF THE RECORD event photo"
-                fill
-                sizes="(min-width: 1024px) 42vw, 100vw"
-                className="mix-mission-image"
-              />
-            </figure>
-          </ScrollReveal>
+          <figure className="mix-mission-image-wrap">
+            <Image
+              src="/galleryimages/off%20the%20record/31-_DSC0113.jpg"
+              alt="Off The Record speakers sharing a candid conversation"
+              fill
+              sizes="(min-width: 1024px) 48vw, 100vw"
+              className="mix-mission-image"
+            />
+          </figure>
 
-          <ScrollReveal variant="right">
-            <article className="mix-mission-copy">
-              <p className="mix-kicker mb-3">How We Operate</p>
-              <h2 className="mix-section-title">Practical, Collaborative, Real</h2>
-              <ul className="mix-mission-points mt-8 sm:mt-9">
-                <li className="mix-mission-point">
-                  <span className="mix-mission-point-index">01</span>
-                  <p className="mix-copy m-0">
-                    Cross-disciplinary collaboration between artists and operators.
-                  </p>
+          <article className="mix-mission-copy">
+            <h2 className="mix-section-title">Practical. Collaborative. Open.</h2>
+            <ul className="mix-mission-points">
+              {principles.map((principle) => (
+                <li key={principle}>
+                  <p className="mix-copy">{principle}</p>
                 </li>
-                <li className="mix-mission-point">
-                  <span className="mix-mission-point-index">02</span>
-                  <p className="mix-copy m-0">
-                    Real-world learning through execution and mentorship.
-                  </p>
-                </li>
-                <li className="mix-mission-point">
-                  <span className="mix-mission-point-index">03</span>
-                  <p className="mix-copy m-0">
-                    Inclusive access to opportunities in music and media.
-                  </p>
-                </li>
-              </ul>
-            </article>
-          </ScrollReveal>
+              ))}
+            </ul>
+            <Link href="/programs" className="mix-section-link">
+              Explore the programs
+            </Link>
+          </article>
         </div>
       </div>
     </section>

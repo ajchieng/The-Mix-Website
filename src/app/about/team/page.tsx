@@ -1,5 +1,15 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+
+import { buildPageMetadata } from "@/lib/metadata";
+
+export const metadata: Metadata = buildPageMetadata({
+  path: "/about/team",
+  title: "Team",
+  description:
+    "Meet the student musicians and operators building The Mix across Harvard, Berklee, and Boston.",
+});
 
 const teamMembers = [
   {
@@ -16,15 +26,17 @@ export default function AboutTeamPage() {
     <section className="mix-team-stage px-4 sm:px-6 lg:px-8">
       <div className="mx-auto w-full max-w-6xl">
         <header className="mix-page-head">
-          <p className="mix-page-label">The Team</p>
           <div className="mix-page-head-cols">
-            <h1 className="mix-page-title">Our Team</h1>
-            <p className="mix-copy">Meet the musicians and operators shaping The Mix.</p>
+            <h1 className="mix-page-title">The people making it happen.</h1>
+            <p className="mix-copy mix-page-standfirst">
+              Student musicians and operators building the rooms, systems, and
+              relationships behind The Mix.
+            </p>
           </div>
         </header>
 
         <div className="mix-page-body">
-          <div className="mix-team-grid reveal" aria-label="Team profiles">
+          <div className="mix-team-grid" aria-label="Team profiles">
             {teamMembers.map((member) => (
               <article key={member.name} className="mix-team-member">
                 <div className="mix-team-headshot-wrap">

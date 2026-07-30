@@ -3,27 +3,54 @@
 import { FormEvent, useState } from "react";
 
 type FormState = {
-  school: string;
   email: string;
-  message: string;
+  school: string;
   website: string;
 };
 
+type FieldErrors = Partial<Record<keyof FormState, string>>;
+
 const initialFormState: FormState = {
-  school: "",
   email: "",
-  message: "",
+  school: "",
   website: "",
 };
 
+function validateForm(formState: FormState): FieldErrors {
+  const errors: FieldErrors = {};
+  const email = formState.email.trim();
+
+  if (!email) {
+    errors.email = "Enter your email address.";
+  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    errors.email = "Enter a valid email address.";
+  }
+
+  if (formState.school.trim().length > 120) {
+    errors.school = "Keep the school or organisation under 120 characters.";
+  }
+
+  return errors;
+}
+
 export function MailingListForm() {
   const [formState, setFormState] = useState<FormState>(initialFormState);
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [feedback, setFeedback] = useState("");
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
+    const errors = validateForm(formState);
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
+      setStatus("error");
+      setFeedback("Check the highlighted field and try again.");
+      return;
+    }
+
+    setFieldErrors({});
     setStatus("submitting");
     setFeedback("");
 
@@ -35,14 +62,18 @@ export function MailingListForm() {
         },
         body: JSON.stringify(formState),
       });
+      const payload = (await response.json()) as {
+        error?: string;
+        fieldErrors?: FieldErrors;
+      };
 
       if (!response.ok) {
-        const payload = (await response.json()) as { error?: string };
+        setFieldErrors(payload.fieldErrors ?? {});
         throw new Error(payload.error ?? "Unable to submit right now.");
       }
 
       setStatus("success");
-      setFeedback("Thanks, you are on the list. We will be in touch.");
+      setFeedback("You’re on the list. The next announcement will land in your inbox.");
       setFormState(initialFormState);
     } catch (error) {
       setStatus("error");
@@ -50,53 +81,65 @@ export function MailingListForm() {
     }
   }
 
+  function updateField(field: keyof FormState, value: string) {
+    setFormState((previous) => ({ ...previous, [field]: value }));
+    setFieldErrors((previous) => ({ ...previous, [field]: undefined }));
+  }
+
   return (
-    <form className="mix-form" onSubmit={onSubmit}>
-      <label className="mix-form-field">
-        <span className="mix-form-label">School</span>
-        <input
-          className="mix-form-input"
-          type="text"
-          name="school"
-          value={formState.school}
-          onChange={(event) =>
-            setFormState((previous) => ({ ...previous, school: event.target.value }))
-          }
-          autoComplete="organization"
-          placeholder="e.g. Harvard, Berklee, Babson, Northeastern, Emerson"
-          required
-        />
-      </label>
+    <form className="mix-form" onSubmit={onSubmit} noValidate>
+      {status === "error" && feedback ? (
+        <div className="mix-form-summary" role="alert">
+          <strong>There’s a problem with your submission.</strong>
+          <span>{feedback}</span>
+        </div>
+      ) : null}
 
       <label className="mix-form-field">
-        <span className="mix-form-label">Student Email</span>
+        <span className="mix-form-label">
+          Email <span className="mix-form-required">Required</span>
+        </span>
         <input
           className="mix-form-input"
           type="email"
           name="email"
           value={formState.email}
-          onChange={(event) =>
-            setFormState((previous) => ({ ...previous, email: event.target.value }))
-          }
+          onChange={(event) => updateField("email", event.target.value)}
           autoComplete="email"
-          placeholder="you@school.edu"
+          placeholder="you@example.com"
           required
+          maxLength={254}
+          aria-invalid={Boolean(fieldErrors.email)}
+          aria-describedby={fieldErrors.email ? "mailing-email-error" : undefined}
         />
+        {fieldErrors.email ? (
+          <span id="mailing-email-error" className="mix-form-field-error">
+            {fieldErrors.email}
+          </span>
+        ) : null}
       </label>
 
       <label className="mix-form-field">
-        <span className="mix-form-label">Why do you want to join The Mix?</span>
-        <textarea
-          className="mix-form-input mix-form-textarea"
-          name="message"
-          value={formState.message}
-          onChange={(event) =>
-            setFormState((previous) => ({ ...previous, message: event.target.value }))
-          }
-          rows={5}
-          placeholder="Tell us what you want to build, learn, or contribute."
-          required
+        <span className="mix-form-label">
+          School or organisation <span className="mix-form-optional">Optional</span>
+        </span>
+        <input
+          className="mix-form-input"
+          type="text"
+          name="school"
+          value={formState.school}
+          onChange={(event) => updateField("school", event.target.value)}
+          autoComplete="organization"
+          placeholder="Harvard, Berklee, Babson…"
+          maxLength={120}
+          aria-invalid={Boolean(fieldErrors.school)}
+          aria-describedby={fieldErrors.school ? "mailing-school-error" : undefined}
         />
+        {fieldErrors.school ? (
+          <span id="mailing-school-error" className="mix-form-field-error">
+            {fieldErrors.school}
+          </span>
+        ) : null}
       </label>
 
       <label className="mix-honeypot" aria-hidden="true">
@@ -105,26 +148,18 @@ export function MailingListForm() {
           type="text"
           name="website"
           value={formState.website}
-          onChange={(event) =>
-            setFormState((previous) => ({ ...previous, website: event.target.value }))
-          }
+          onChange={(event) => updateField("website", event.target.value)}
           tabIndex={-1}
           autoComplete="off"
         />
       </label>
 
-      <div className="flex items-center gap-3">
-        <button className="mix-button-primary" type="submit" disabled={status === "submitting"}>
-          {status === "submitting" ? "Submitting..." : "Join Mailing List"}
-        </button>
-      </div>
+      <button className="mix-button-primary" type="submit" disabled={status === "submitting"}>
+        {status === "submitting" ? "Joining…" : "Join the mailing list"}
+      </button>
 
-      {feedback ? (
-        <p
-          className={`mix-form-feedback ${status === "error" ? "mix-form-feedback-error" : ""}`}
-          role={status === "error" ? "alert" : "status"}
-          aria-live={status === "error" ? "assertive" : "polite"}
-        >
+      {status === "success" ? (
+        <p className="mix-form-feedback" role="status" aria-live="polite">
           {feedback}
         </p>
       ) : null}

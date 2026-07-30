@@ -3,16 +3,8 @@ import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { NavBar } from "@/components/NavBar";
 
-import "@fontsource/fraunces/400.css";
-import "@fontsource/fraunces/500.css";
-import "@fontsource/fraunces/600.css";
-import "@fontsource/fraunces/700.css";
-import "@fontsource/fraunces/900.css";
-import "@fontsource/instrument-sans/400.css";
-import "@fontsource/instrument-sans/500.css";
-import "@fontsource/instrument-sans/600.css";
-import "@fontsource/dm-mono/400.css";
-import "@fontsource/dm-mono/500.css";
+import "@fontsource-variable/league-gothic";
+import "@fontsource-variable/atkinson-hyperlegible-next";
 import "./globals.css";
 
 const siteUrl = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000");
@@ -22,15 +14,14 @@ const siteDescription =
 export const metadata: Metadata = {
   metadataBase: siteUrl,
   applicationName: "The Mix",
-  title: "The Mix | Harvard + Berklee",
-  description: siteDescription,
-  alternates: {
-    canonical: "/",
+  title: {
+    default: "The Mix | Harvard + Berklee",
+    template: "%s | The Mix",
   },
+  description: siteDescription,
   openGraph: {
     title: "The Mix | Harvard + Berklee",
     description: siteDescription,
-    url: "/",
     siteName: "The Mix",
     images: [
       {
@@ -53,6 +44,9 @@ export const metadata: Metadata = {
     description: siteDescription,
     images: ["/homepageimages/offtherecordi1.jpg"],
   },
+  icons: {
+    icon: "/homepageimages/mix_logo_white.svg",
+  },
 };
 
 export default function RootLayout({
@@ -66,9 +60,12 @@ export default function RootLayout({
           data-* attributes onto <body> before hydration, which React would
           otherwise flag as a mismatch. */}
       <body className="antialiased" suppressHydrationWarning>
+        <a className="mix-skip-link" href="#main-content">
+          Skip to content
+        </a>
         <div className="mix-site-shell">
           <NavBar />
-          <main>{children}</main>
+          <main id="main-content">{children}</main>
           <Footer />
         </div>
       </body>

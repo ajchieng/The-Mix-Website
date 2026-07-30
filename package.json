@@ -10,16 +10,13 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@fontsource/anton": "^5.2.7",
-    "@fontsource/dm-mono": "^5.2.7",
-    "@fontsource/fraunces": "^5.2.9",
-    "@fontsource/instrument-sans": "^5.2.8",
-    "@fontsource/montserrat": "^5.2.8",
-    "@fontsource/oswald": "^5.2.8",
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.0",
+    "@fontsource-variable/league-gothic": "^5.3.0",
     "@supabase/supabase-js": "^2.106.2",
-    "next": "^15.2.0",
+    "next": "^15.5.22",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "sharp": "^0.35.3"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.2.1",
@@ -28,7 +25,7 @@
     "@types/react-dom": "^19.0.4",
     "autoprefixer": "^10.4.27",
     "eslint": "^9.20.0",
-    "eslint-config-next": "^15.2.0",
+    "eslint-config-next": "^15.5.22",
     "postcss": "^8.5.8",
     "tailwindcss": "^4.2.1",
     "typescript": "^5.7.3"

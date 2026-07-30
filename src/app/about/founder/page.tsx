@@ -1,11 +1,21 @@
+import type { Metadata } from "next";
 import Image from "next/image";
+
+import { buildPageMetadata } from "@/lib/metadata";
+
+export const metadata: Metadata = buildPageMetadata({
+  path: "/about/founder",
+  title: "Founders",
+  description:
+    "Meet Yael Danon and Cybèle, the artist-founders building The Mix across music, media, and community.",
+});
 
 const founders = [
   {
     name: "YAEL",
     role: "Co-Founder & Co-CEO",
-    imageSrc: "/headshots/yael%20headshot.png",
-    imageAlt: "Yael headshot",
+    imageSrc: "/headshots/yael-headshot.webp",
+    imageAlt: "Yael Danon",
     imagePosition: "center 16%",
     bio: [
       "Yael Danon is a Panamanian-Israeli singer-songwriter, producer, and creative strategist known for her soulful voice and cross-cultural vision. She rose to prominence after winning Israel's Got Talent in 2019 and has since performed at the Sanremo Festival in Italy and opened for Sebastian Yatra.",
@@ -16,8 +26,8 @@ const founders = [
   {
     name: "CYBÈLE",
     role: "Co-Founder & CVO",
-    imageSrc: "/headshots/cybele%20headshot.png",
-    imageAlt: "Cybèle headshot",
+    imageSrc: "/headshots/cybele-headshot.webp",
+    imageAlt: "Cybèle",
     imagePosition: "center 22%",
     bio: [
       "Cybèle is a French-American composer, producer, and recording artist. She creates bold, emotionally charged pop with cinematic sweep and vintage soul. Often described as \"ABBA meets MJ with a touch of Tchaikovsky,\" her sound blends disco grooves, gospel warmth, and orchestral flair into something timeless and uniquely her own.",
@@ -31,21 +41,20 @@ export default function AboutFounderPage() {
   return (
     <section className="mix-founder-stage px-4 pb-12 sm:px-6 lg:px-8 lg:pb-16">
       <div className="mix-founder-inner mx-auto w-full max-w-6xl">
-        <header className="mix-page-head reveal">
-          <p className="mix-page-label">The Team</p>
+        <header className="mix-page-head">
           <div className="mix-page-head-cols">
-            <h1 className="mix-page-title">Our Founders</h1>
-            <p className="mix-copy">
+            <h1 className="mix-page-title">The artists behind The Mix.</h1>
+            <p className="mix-copy mix-page-standfirst">
               Meet the co-founders building The Mix across music, media, and community.
             </p>
           </div>
         </header>
 
         <div className="mix-founder-stack">
-          {founders.map((founder, index) => (
+          {founders.map((founder) => (
             <div
               key={founder.name}
-              className={`mix-founder-layout reveal ${index > 0 ? "reveal-delay-1" : ""}`}
+              className="mix-founder-layout"
             >
               <figure className="mix-founder-photo-wrap">
                 <Image
